@@ -35,3 +35,35 @@ export const PHOTOS = {
 }
 
 export const PHOTO_LIST = Object.values(PHOTOS)
+
+// 첨부 사진이 없는 글에 쓰는 카테고리별 기본 사진 후보 (홈 인기 글 카드)
+const CATEGORY_COVERS = {
+  free: [PHOTOS.shuttleCloseup, PHOTOS.shuttleOnLine, PHOTOS.courtsEmpty],
+  club: [PHOTOS.courtBlueWall, PHOTOS.courtsEmpty],
+  guest: [PHOTOS.doublesBlueCourt, PHOTOS.courtBlueWall],
+  event: [PHOTOS.shuttleOnNet, PHOTOS.shuttleOnLine],
+  review: [PHOTOS.racketOrange, PHOTOS.racketsOnCourt, PHOTOS.racketStrings],
+  tip: [PHOTOS.smashPortrait, PHOTOS.heroSmash, PHOTOS.doublesBlueCourt, PHOTOS.shuttleOnNet],
+}
+
+// 글 목록의 커버 사진을 정한다. 첨부 사진이 있는 글에 먼저 배정해 두고,
+// 사진이 없는 글에는 같은 목록에서 아직 안 쓴 카테고리 후보(없으면 전체 사진 중 안 쓴 것)를 고른다
+export function assignCovers(posts) {
+  const covers = {}
+  const used = new Set()
+  posts.forEach((post) => {
+    const own = post.images?.[0]
+    if (own) {
+      covers[post.id] = own
+      used.add(own.src)
+    }
+  })
+  posts.forEach((post) => {
+    if (covers[post.id]) return
+    const pool = CATEGORY_COVERS[post.category] ?? [PHOTOS.shuttleOnLine]
+    const cover = pool.find((p) => !used.has(p.src)) ?? PHOTO_LIST.find((p) => !used.has(p.src)) ?? pool[0]
+    used.add(cover.src)
+    covers[post.id] = cover
+  })
+  return covers
+}

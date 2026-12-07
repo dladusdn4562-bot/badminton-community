@@ -35,3 +35,6 @@ export function compactNumber(n) {
   if (n >= 1000) return `${(n / 1000).toFixed(1)}천`
   return String(n)
 }
+
+// 24시간 안에 올라온 글인지 (NEW 배지)
+export const isNew = (iso) => Date.now() - new Date(iso).getTime() < 24 * 60 * 60 * 1000

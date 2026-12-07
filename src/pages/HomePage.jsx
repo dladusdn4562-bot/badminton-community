@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -10,10 +10,14 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 import PageContainer from '../components/PageContainer.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import RecruitCard from '../components/RecruitCard.jsx'
-import EventDateCard from '../components/EventDateCard.jsx'
-import PostRow from '../components/PostRow.jsx'
+import CategoryChips from '../components/CategoryChips.jsx'
+import PopularCarousel from '../components/PopularCarousel.jsx'
+import PopularRankList from '../components/PopularRankList.jsx'
+import ViewMoreButton from '../components/ViewMoreButton.jsx'
+import EventFloatingPanel from '../components/EventFloatingPanel.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { POSTS, popularity } from '../data/posts.js'
+import { CATEGORIES } from '../data/categories.js'
 import { PHOTOS } from '../data/photos.js'
 
 // 받침에 맞게 조사를 붙여 둔다 (클럽을 / 파트너를 / 게스트를)
@@ -22,7 +26,10 @@ const KEYWORDS = ['클럽을', '파트너를', '게스트를']
 const recruiting = POSTS.filter((p) => p.recruit?.status === 'open')
   .sort((a, b) => a.recruit.date.localeCompare(b.recruit.date))
   .slice(0, 4)
-const popular = [...POSTS].sort((a, b) => popularity(b) - popularity(a)).slice(0, 5)
+const popular = [...POSTS].sort((a, b) => popularity(b) - popularity(a))
+const CAROUSEL_SIZE = 8
+const LIST_SIZE = 5
+const CHIP_ITEMS = [{ id: 'all', label: '전체' }, ...CATEGORIES.map((c) => ({ id: c.id, label: c.short }))]
 const events = POSTS.filter((p) => p.event).sort((a, b) => a.event.start.localeCompare(b.event.start))
 
 // 히어로 순환 키워드 (토스 플레이스)
@@ -84,6 +91,37 @@ function HeroCards() {
   )
 }
 
+// 인기 글: 레퍼런스3 헤더(아이브로·큰 제목·View more) + 칩 + 캐러셀(레퍼런스1·3) + 텍스트 목록(레퍼런스2)
+function PopularSection() {
+  const [category, setCategory] = useState('all')
+  const ranked = useMemo(() => (category === 'all' ? popular : popular.filter((p) => p.category === category)), [category])
+  const carousel = useMemo(() => ranked.slice(0, CAROUSEL_SIZE), [ranked])
+  const rest = ranked.slice(CAROUSEL_SIZE, CAROUSEL_SIZE + LIST_SIZE)
+  const moreTo = category === 'all' ? '/board?sort=popular' : `/board?category=${category}&sort=popular`
+  return (
+    <Box component="section" aria-labelledby="popular-title" sx={{ overflowX: 'clip', pb: 4 }}>
+      <PageContainer sx={{ pt: { xs: 2, md: 3 } }}>
+        <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 2, mb: 3 }}>
+          <Box>
+            <Typography variant="overline" component="p" sx={{ display: 'flex', alignItems: 'center', gap: 1, color: 'navy' }}>
+              <Box component="span" aria-hidden sx={{ width: 12, height: 12, borderRadius: '50%', border: '3px solid', borderColor: 'lime.main', bgcolor: 'primary.main' }} />
+              POPULAR
+            </Typography>
+            <Typography id="popular-title" variant="h1" component="h2" sx={{ fontSize: 'clamp(1.75rem, 3.6vw, 2.5rem)' }}>
+              지금 뜨는 인기 글
+            </Typography>
+          </Box>
+          <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
+            <ViewMoreButton to={moreTo} />
+          </Box>
+        </Box>
+        <PopularCarousel posts={carousel} toolbar={<CategoryChips items={CHIP_ITEMS} value={category} onChange={setCategory} />} />
+        <PopularRankList title="놓치면 아쉬운 글" posts={rest} startRank={CAROUSEL_SIZE + 1} moreTo={moreTo} />
+      </PageContainer>
+    </Box>
+  )
+}
+
 export default function HomePage() {
   return (
     <>
@@ -133,7 +171,7 @@ export default function HomePage() {
       </Box>
 
       <PageContainer>
-        <Box component="section" aria-labelledby="recruit-title" sx={{ mb: 7 }}>
+        <Box component="section" aria-labelledby="recruit-title" sx={{ mb: 3 }}>
           <SectionHeading
             id="recruit-title"
             eyebrow="RECRUITING NOW"
@@ -152,35 +190,10 @@ export default function HomePage() {
             ))}
           </Grid>
         </Box>
-
-        <Grid container spacing={4}>
-          <Grid component="section" aria-labelledby="popular-title" size={{ xs: 12, md: 7 }}>
-            <SectionHeading
-              id="popular-title"
-              eyebrow="POPULAR"
-              title="인기 글"
-              action={
-                <Button component={RouterLink} to="/board?sort=popular" endIcon={<ArrowForwardRoundedIcon />} size="small">
-                  더 보기
-                </Button>
-              }
-            />
-            <Paper variant="outlined" sx={{ overflow: 'hidden' }}>
-              {popular.map((post) => (
-                <PostRow key={post.id} post={post} />
-              ))}
-            </Paper>
-          </Grid>
-          <Grid component="section" aria-labelledby="event-title" size={{ xs: 12, md: 5 }}>
-            <SectionHeading id="event-title" eyebrow="UPCOMING" title="다가오는 대회·일정" />
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-              {events.map((post) => (
-                <EventDateCard key={post.id} post={post} />
-              ))}
-            </Box>
-          </Grid>
-        </Grid>
       </PageContainer>
+
+      <PopularSection />
+      <EventFloatingPanel events={events} />
     </>
   )
 }
