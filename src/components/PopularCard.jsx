@@ -11,7 +11,7 @@ import { isNew } from '../lib/format.js'
 import { usePostLike } from '../hooks/useReactions.js'
 
 // 홈 인기 글 카드
-// 위: 사진 (레퍼런스3의 둥근 이미지 카드) / 아래: 라임 띠에 카테고리·제목·반응 수 (레퍼런스1의 색 띠)
+// 위: 사진 (레퍼런스3의 둥근 이미지 카드) / 아래: 연한 라임 띠에 카테고리·제목·반응 수 (레퍼런스1의 색 띠)
 export default function PopularCard({ post, rank }) {
   const cover = post.cover
   const author = getUser(post.authorId)
@@ -30,7 +30,9 @@ export default function PopularCard({ post, rank }) {
         overflow: 'hidden',
         textDecoration: 'none',
         color: 'inherit',
-        bgcolor: 'lime.main',
+        bgcolor: 'lime.soft',
+        border: '1px solid',
+        borderColor: 'rgba(181,230,29,0.45)',
         boxShadow: 1,
         transition: theme.motion.hover,
         '& .cover': { transition: 'transform 500ms cubic-bezier(0.4, 0, 0.2, 1)' },
@@ -78,7 +80,7 @@ export default function PopularCard({ post, rank }) {
           <Box
             className="go"
             aria-hidden
-            sx={(theme) => ({ ml: 'auto', flexShrink: 0, width: 28, height: 28, borderRadius: '50%', bgcolor: 'rgba(255,255,255,0.7)', color: 'navy', display: 'grid', placeItems: 'center', transition: theme.motion.hover })}
+            sx={(theme) => ({ ml: 'auto', flexShrink: 0, width: 28, height: 28, borderRadius: '50%', bgcolor: '#FFFFFF', color: 'navy', display: 'grid', placeItems: 'center', transition: theme.motion.hover })}
           >
             <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
           </Box>
