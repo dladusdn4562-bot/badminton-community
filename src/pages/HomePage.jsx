@@ -13,7 +13,6 @@ import RecruitCard from '../components/RecruitCard.jsx'
 import CategoryChips from '../components/CategoryChips.jsx'
 import PopularCarousel from '../components/PopularCarousel.jsx'
 import PopularRankList from '../components/PopularRankList.jsx'
-import ViewMoreButton from '../components/ViewMoreButton.jsx'
 import EventFloatingPanel from '../components/EventFloatingPanel.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { POSTS, popularity } from '../data/posts.js'
@@ -111,9 +110,9 @@ function PopularSection() {
               지금 뜨는 인기 글
             </Typography>
           </Box>
-          <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-            <ViewMoreButton to={moreTo} />
-          </Box>
+          <Button component={RouterLink} to={moreTo} endIcon={<ArrowForwardRoundedIcon />} size="small" sx={{ flexShrink: 0 }}>
+            전체 보기
+          </Button>
         </Box>
         <PopularCarousel posts={carousel} toolbar={<CategoryChips items={CHIP_ITEMS} value={category} onChange={setCategory} />} />
         <PopularRankList title="놓치면 아쉬운 글" posts={rest} startRank={CAROUSEL_SIZE + 1} moreTo={moreTo} />
