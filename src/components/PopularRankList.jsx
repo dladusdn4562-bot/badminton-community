@@ -10,8 +10,8 @@ import { formatDate, isNew } from '../lib/format.js'
 export default function PopularRankList({ title, posts, startRank, moreTo }) {
   if (posts.length === 0) return null
   return (
-    <Box sx={{ mt: 5 }}>
-      <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', pb: 1.5, borderBottom: 2, borderColor: 'text.primary' }}>
+    <Box sx={{ mt: 4 }}>
+      <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', pb: 1, borderBottom: 2, borderColor: 'text.primary' }}>
         <Typography variant="h3" component="h3">
           {title}
         </Typography>
@@ -29,7 +29,7 @@ export default function PopularRankList({ title, posts, startRank, moreTo }) {
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: 2,
-                py: 2,
+                py: 1.25,
                 px: 0.5,
                 textDecoration: 'none',
                 color: 'inherit',
@@ -41,7 +41,7 @@ export default function PopularRankList({ title, posts, startRank, moreTo }) {
               <Typography sx={{ width: 24, flexShrink: 0, fontWeight: 800, color: 'primary.main', fontVariantNumeric: 'tabular-nums' }}>{startRank + i}</Typography>
               <Box sx={{ flex: 1, minWidth: 0 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  <Typography className="rank-title" variant="subtitle1" noWrap sx={{ fontWeight: 600, transition: 'color 200ms', minWidth: 0 }}>
+                  <Typography className="rank-title" variant="body1" noWrap sx={{ fontWeight: 600, transition: 'color 200ms', minWidth: 0 }}>
                     {post.title}
                   </Typography>
                   {isNew(post.createdAt) && <NewBadge />}

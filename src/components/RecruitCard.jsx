@@ -13,7 +13,7 @@ import { formatSchedule } from '../lib/format.js'
 // 홈 "지금 모집 중" 카드
 export default function RecruitCard({ post }) {
   const { recruit } = post
-  const photo = post.images?.[0]
+  const photo = post.cover
   const rows = [
     [EventRoundedIcon, formatSchedule(recruit.date)],
     [PlaceOutlinedIcon, recruit.place],

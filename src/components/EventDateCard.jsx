@@ -10,7 +10,7 @@ export default function EventDateCard({ post }) {
   const { start, end, status } = post.event
   const { month, day, weekday } = dateParts(start)
   const sameDay = formatDate(start) === formatDate(end)
-  const photo = post.images?.[0]
+  const photo = post.cover
   return (
     <ButtonBase
       component={RouterLink}

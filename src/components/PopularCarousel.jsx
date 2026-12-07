@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import useMediaQuery from '@mui/material/useMediaQuery'
@@ -7,13 +7,12 @@ import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded'
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 import PopularCard from './PopularCard.jsx'
-import { assignCovers } from '../data/photos.js'
 
 const INTERVAL = 4000
 
 const controlSx = (theme) => ({
-  width: 44,
-  height: 44,
+  width: 38,
+  height: 38,
   bgcolor: 'grey.100',
   color: 'text.primary',
   transition: theme.motion.hover,
@@ -30,7 +29,6 @@ export default function PopularCarousel({ posts, toolbar }) {
   const [edge, setEdge] = useState({ start: true, end: false })
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const autoplay = !paused && !holding && !reduceMotion
-  const covers = useMemo(() => assignCovers(posts), [posts])
 
   const updateEdge = useCallback(() => {
     const el = trackRef.current
@@ -81,7 +79,7 @@ export default function PopularCarousel({ posts, toolbar }) {
       onFocus={() => setHolding(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHolding(false)}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
         <Box sx={{ flex: 1, minWidth: 0 }}>{toolbar}</Box>
         <Box sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 1 }}>
           <IconButton
@@ -110,7 +108,7 @@ export default function PopularCarousel({ posts, toolbar }) {
         aria-label="인기 글 목록, 좌우로 스크롤"
         sx={(theme) => ({
           display: 'flex',
-          gap: 2,
+          gap: 1.5,
           overflowX: 'auto',
           scrollSnapType: 'x mandatory',
           scrollbarWidth: 'none',
@@ -127,9 +125,9 @@ export default function PopularCarousel({ posts, toolbar }) {
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} / ${posts.length}`}
-            sx={{ flex: '0 0 auto', width: { xs: '78%', sm: 280, md: 300 }, scrollSnapAlign: 'start' }}
+            sx={{ flex: '0 0 auto', width: { xs: '62%', sm: 220, md: 232 }, scrollSnapAlign: 'start' }}
           >
-            <PopularCard post={post} rank={i + 1} cover={covers[post.id]} />
+            <PopularCard post={post} rank={i + 1} />
           </Box>
         ))}
       </Box>

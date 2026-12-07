@@ -12,7 +12,8 @@ import { usePostLike } from '../hooks/useReactions.js'
 
 // 홈 인기 글 카드
 // 위: 사진 (레퍼런스3의 둥근 이미지 카드) / 아래: 라임 띠에 카테고리·제목·반응 수 (레퍼런스1의 색 띠)
-export default function PopularCard({ post, rank, cover }) {
+export default function PopularCard({ post, rank }) {
+  const cover = post.cover
   const author = getUser(post.authorId)
   const { count } = usePostLike(post.id)
 
@@ -25,7 +26,7 @@ export default function PopularCard({ post, rank, cover }) {
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
-        borderRadius: '20px',
+        borderRadius: '16px',
         overflow: 'hidden',
         textDecoration: 'none',
         color: 'inherit',
@@ -39,18 +40,18 @@ export default function PopularCard({ post, rank, cover }) {
         '&:focus-visible': { outline: `3px solid ${theme.palette.primary.main}`, outlineOffset: 3 },
       })}
     >
-      <Box sx={{ position: 'relative', height: { xs: 200, sm: 220 }, overflow: 'hidden', bgcolor: 'grey.100' }}>
+      <Box sx={{ position: 'relative', height: { xs: 130, sm: 140 }, overflow: 'hidden', bgcolor: 'grey.100' }}>
         <Box className="cover" component="img" src={cover.src} alt="" loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         <Box
           aria-hidden
-          sx={{ position: 'absolute', top: 12, left: 12, minWidth: 32, height: 32, px: 1, borderRadius: 999, bgcolor: 'rgba(7,30,61,0.82)', color: '#FFFFFF', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: '0.875rem', backdropFilter: 'blur(4px)' }}
+          sx={{ position: 'absolute', top: 10, left: 10, minWidth: 26, height: 26, px: 1, borderRadius: 999, bgcolor: 'rgba(7,30,61,0.82)', color: '#FFFFFF', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: '0.75rem', backdropFilter: 'blur(4px)' }}
         >
           {rank}
         </Box>
       </Box>
 
-      <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', p: 2.25, color: 'lime.text' }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 0.75 }}>
+      <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', p: 1.75, color: 'lime.text' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 0.5 }}>
           <Typography variant="caption" sx={{ fontWeight: 800 }}>
             {getCategory(post.category)?.label}
           </Typography>
@@ -58,11 +59,11 @@ export default function PopularCard({ post, rank, cover }) {
         </Box>
         <Typography
           component="h3"
-          sx={{ fontSize: '1.0625rem', fontWeight: 800, lineHeight: 1.4, color: 'navy', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', minHeight: '2.8em' }}
+          sx={{ fontSize: '0.9375rem', fontWeight: 800, lineHeight: 1.4, color: 'navy', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', minHeight: '2.8em' }}
         >
           {post.title}
         </Typography>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mt: 'auto', pt: 1.75 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mt: 'auto', pt: 1.25 }}>
           <Typography variant="caption" sx={{ fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
             {author?.nickname ?? '탈퇴한 회원'}
           </Typography>
@@ -77,7 +78,7 @@ export default function PopularCard({ post, rank, cover }) {
           <Box
             className="go"
             aria-hidden
-            sx={(theme) => ({ ml: 'auto', flexShrink: 0, width: 32, height: 32, borderRadius: '50%', bgcolor: 'rgba(255,255,255,0.7)', color: 'navy', display: 'grid', placeItems: 'center', transition: theme.motion.hover })}
+            sx={(theme) => ({ ml: 'auto', flexShrink: 0, width: 28, height: 28, borderRadius: '50%', bgcolor: 'rgba(255,255,255,0.7)', color: 'navy', display: 'grid', placeItems: 'center', transition: theme.motion.hover })}
           >
             <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
           </Box>

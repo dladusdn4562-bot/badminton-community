@@ -11,6 +11,18 @@ import racketsOnCourt from '../assets/images/rackets-on-court.jpg'
 import racketOrange from '../assets/images/racket-orange.jpg'
 import racketStrings from '../assets/images/racket-strings.jpg'
 import shuttleCloseup from '../assets/images/shuttle-closeup.jpg'
+import rallyJoy from '../assets/images/rally-joy.jpg'
+import playerReady from '../assets/images/player-ready.jpg'
+import shuttleHandNet from '../assets/images/shuttle-hand-net.jpg'
+import shuttlesOnRacket from '../assets/images/shuttles-on-racket.jpg'
+import shuttleLime from '../assets/images/shuttle-lime.jpg'
+import playerRacketCheck from '../assets/images/player-racket-check.jpg'
+import arenaSeats from '../assets/images/arena-seats.jpg'
+import racketsMono from '../assets/images/rackets-mono.jpg'
+import kneeBrace from '../assets/images/knee-brace.jpg'
+import shuttlePavement from '../assets/images/shuttle-pavement.jpg'
+import courtShoes from '../assets/images/court-shoes.jpg'
+import racketsRedGrass from '../assets/images/rackets-red-grass.jpg'
 
 const photo = (src, alt, author, username, slug) => ({
   src,
@@ -32,38 +44,18 @@ export const PHOTOS = {
   racketOrange: photo(racketOrange, '초록 바닥 위 주황색 라켓과 셔틀콕', 'Allison Saeng', 'allisonsaeng', 'VRqmHMYMq1c'),
   racketStrings: photo(racketStrings, '셔틀콕들이 둘러싼 라켓과 스트링', 'Irish83', 'irish83', 'aFZ1F3y-ZtU'),
   shuttleCloseup: photo(shuttleCloseup, '초록 코트 위 거위털 셔틀콕 클로즈업', 'Ogie', 'oura', 'UdtCoSwD4Qs'),
+  rallyJoy: photo(rallyJoy, '파란 벽 체육관에서 웃으며 배드민턴을 치는 동호인들', 'Centre for Ageing Better', 'ageing_better', '4gNy9e_ybfM'),
+  playerReady: photo(playerReady, '여러 코트가 이어진 체육관에서 셔틀콕을 들고 서브를 준비하는 선수', 'Muktasim Azlan', 'muktasimazlan', 'tkVwhG6yqKo'),
+  shuttleHandNet: photo(shuttleHandNet, '네트 너머로 셔틀콕을 건네는 손', 'Stephan Rothe', 'stero', 'WA8hwOUyezg'),
+  shuttlesOnRacket: photo(shuttlesOnRacket, '라켓 위에 놓인 거위털 셔틀콕 두 개', 'Tony Chen', 'tony1218', 'sURl3RaOAzU'),
+  shuttleLime: photo(shuttleLime, '어두운 배경 속 라임색 플라스틱 셔틀콕', 'Sleeba Thomas', 'sleeba_thomas', '9-2h-tto1EA'),
+  playerRacketCheck: photo(playerRacketCheck, '실내 체육관에서 라켓 스트링을 살펴보는 선수', 'Muktasim Azlan', 'muktasimazlan', 'I8tUdOReogY'),
+  arenaSeats: photo(arenaSeats, '관중석이 둘러싼 넓은 실내 경기장', 'ARTO SURAJ', 'artosuraj', '_XlTp6nHbm0'),
+  racketsMono: photo(racketsMono, '잔디 위에 엇갈려 놓인 라켓 두 자루와 셔틀콕 (흑백)', '炫铭', 'xuanming', 'o1ErNK25H1Q'),
+  kneeBrace: photo(kneeBrace, '무릎 보호대를 차고 물을 마시며 쉬는 사람', 'Eagle Media Pro', 'eaglemediapro', '246P33S3aFk'),
+  shuttlePavement: photo(shuttlePavement, '바닥에 떨어져 있는 흰 플라스틱 셔틀콕', 'Seungmin Yoon', 'yoonlog', 'VW_SR6XvWr8'),
+  courtShoes: photo(courtShoes, '고무 밑창의 흰색 실내 코트화 한 켤레', 'Tony Chen', 'tony1218', 'LIR5VDYMaaA'),
+  racketsRedGrass: photo(racketsRedGrass, '잔디 위에 엇갈려 놓인 빨간 라켓 두 자루와 셔틀콕', '炫铭', 'xuanming', 'U5epRU6sY_A'),
 }
 
 export const PHOTO_LIST = Object.values(PHOTOS)
-
-// 첨부 사진이 없는 글에 쓰는 카테고리별 기본 사진 후보 (홈 인기 글 카드)
-const CATEGORY_COVERS = {
-  free: [PHOTOS.shuttleCloseup, PHOTOS.shuttleOnLine, PHOTOS.courtsEmpty],
-  club: [PHOTOS.courtBlueWall, PHOTOS.courtsEmpty],
-  guest: [PHOTOS.doublesBlueCourt, PHOTOS.courtBlueWall],
-  event: [PHOTOS.shuttleOnNet, PHOTOS.shuttleOnLine],
-  review: [PHOTOS.racketOrange, PHOTOS.racketsOnCourt, PHOTOS.racketStrings],
-  tip: [PHOTOS.smashPortrait, PHOTOS.heroSmash, PHOTOS.doublesBlueCourt, PHOTOS.shuttleOnNet],
-}
-
-// 글 목록의 커버 사진을 정한다. 첨부 사진이 있는 글에 먼저 배정해 두고,
-// 사진이 없는 글에는 같은 목록에서 아직 안 쓴 카테고리 후보(없으면 전체 사진 중 안 쓴 것)를 고른다
-export function assignCovers(posts) {
-  const covers = {}
-  const used = new Set()
-  posts.forEach((post) => {
-    const own = post.images?.[0]
-    if (own) {
-      covers[post.id] = own
-      used.add(own.src)
-    }
-  })
-  posts.forEach((post) => {
-    if (covers[post.id]) return
-    const pool = CATEGORY_COVERS[post.category] ?? [PHOTOS.shuttleOnLine]
-    const cover = pool.find((p) => !used.has(p.src)) ?? PHOTO_LIST.find((p) => !used.has(p.src)) ?? pool[0]
-    used.add(cover.src)
-    covers[post.id] = cover
-  })
-  return covers
-}

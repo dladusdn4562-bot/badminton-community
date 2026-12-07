@@ -35,7 +35,8 @@ export default function PostRow({ post, showBookmark = true }) {
   const { liked, count } = usePostLike(post.id)
   const iconSx = { fontSize: 16 }
   const schedule = post.recruit?.date ?? post.event?.start
-  const thumb = post.images?.[0]
+  // 첨부 사진이 있는 글만 썸네일을 보여 주고, 사진은 글마다 다른 대표 사진을 쓴다
+  const thumb = post.images?.length ? post.cover : null
 
   return (
     <Box

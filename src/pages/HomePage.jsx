@@ -101,13 +101,13 @@ function PopularSection() {
   return (
     <Box component="section" aria-labelledby="popular-title" sx={{ overflowX: 'clip', pb: 4 }}>
       <PageContainer sx={{ pt: { xs: 2, md: 3 } }}>
-        <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 2, mb: 3 }}>
+        <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 2, mb: 2 }}>
           <Box>
             <Typography variant="overline" component="p" sx={{ display: 'flex', alignItems: 'center', gap: 1, color: 'navy' }}>
               <Box component="span" aria-hidden sx={{ width: 12, height: 12, borderRadius: '50%', border: '3px solid', borderColor: 'lime.main', bgcolor: 'primary.main' }} />
               POPULAR
             </Typography>
-            <Typography id="popular-title" variant="h1" component="h2" sx={{ fontSize: 'clamp(1.75rem, 3.6vw, 2.5rem)' }}>
+            <Typography id="popular-title" variant="h1" component="h2" sx={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}>
               지금 뜨는 인기 글
             </Typography>
           </Box>

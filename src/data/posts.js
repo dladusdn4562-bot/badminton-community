@@ -283,8 +283,25 @@ const POST_IMAGES = {
   p17: ['shuttleCloseup'],
 }
 
+// 카드·썸네일용 대표 사진: 글마다 서로 다른 사진 1장 (첨부 사진이 있으면 첫 사진, 겹치는 경우와 사진 없는 글은 따로 지정)
+const POST_COVERS = {
+  p6: 'rallyJoy',
+  p7: 'racketsRedGrass',
+  p8: 'shuttlePavement',
+  p9: 'playerReady',
+  p13: 'courtShoes',
+  p16: 'shuttlesOnRacket',
+  p17: 'shuttleLime',
+  p18: 'arenaSeats',
+  p19: 'racketsMono',
+  p20: 'kneeBrace',
+  p21: 'shuttleHandNet',
+  p22: 'playerRacketCheck',
+}
+
 POSTS.forEach((post) => {
   post.images = (POST_IMAGES[post.id] ?? []).map((key) => PHOTOS[key])
+  post.cover = POST_COVERS[post.id] ? PHOTOS[POST_COVERS[post.id]] : post.images[0]
   post.commentCount = countComments(post.id)
 })
 
