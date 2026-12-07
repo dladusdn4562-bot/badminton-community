@@ -10,6 +10,7 @@ export default function EventDateCard({ post }) {
   const { start, end, status } = post.event
   const { month, day, weekday } = dateParts(start)
   const sameDay = formatDate(start) === formatDate(end)
+  const photo = post.images?.[0]
   return (
     <ButtonBase
       component={RouterLink}
@@ -38,7 +39,7 @@ export default function EventDateCard({ post }) {
           {weekday}
         </Typography>
       </Box>
-      <Box sx={{ minWidth: 0 }}>
+      <Box sx={{ minWidth: 0, flex: 1 }}>
         <StatusBadge status={status} label={status === 'open' ? '접수 중' : undefined} />
         <Typography variant="subtitle1" sx={{ mt: 0.75, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
           {post.title}
@@ -47,6 +48,15 @@ export default function EventDateCard({ post }) {
           {post.region} · {sameDay ? formatDate(start) : `${formatDate(start)} ~ ${formatDate(end).slice(5)}`}
         </Typography>
       </Box>
+      {photo && (
+        <Box
+          component="img"
+          src={photo.src}
+          alt={photo.alt}
+          loading="lazy"
+          sx={{ display: { xs: 'none', sm: 'block' }, flexShrink: 0, width: 76, height: 76, objectFit: 'cover', borderRadius: '12px' }}
+        />
+      )}
     </ButtonBase>
   )
 }

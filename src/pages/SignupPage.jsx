@@ -14,6 +14,7 @@ import SocialButtons from '../components/SocialButtons.jsx'
 import OrDivider from '../components/OrDivider.jsx'
 import { GRADES, REGIONS } from '../data/categories.js'
 import { USERS } from '../data/users.js'
+import { PHOTOS } from '../data/photos.js'
 import { mockLogin } from '../hooks/useMockSession.js'
 import { showToast } from '../hooks/useToast.js'
 
@@ -66,6 +67,7 @@ export default function SignupPage() {
       title={social ? '프로필을 설정해 주세요' : '셔틀톡 회원가입'}
       description={social ? `${social} 계정으로 연결했어요. 함께 칠 사람들이 볼 프로필을 만들어요.` : '급수와 지역을 알려 주면 맞는 모집 글을 찾기 쉬워요.'}
       width={520}
+      photo={PHOTOS.doublesBlueCourt}
     >
       {!social && (
         <>

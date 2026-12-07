@@ -14,6 +14,7 @@ import EventDateCard from '../components/EventDateCard.jsx'
 import PostRow from '../components/PostRow.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { POSTS, popularity } from '../data/posts.js'
+import { PHOTOS } from '../data/photos.js'
 
 // 받침에 맞게 조사를 붙여 둔다 (클럽을 / 파트너를 / 게스트를)
 const KEYWORDS = ['클럽을', '파트너를', '게스트를']
@@ -40,11 +41,28 @@ function RotatingKeyword() {
   )
 }
 
-// 히어로 오른쪽 장식: 모집 글 미리보기 카드 묶음
+// 히어로 오른쪽: 큰 경기 사진 + 그 위에 모집·대회 미리보기 카드 (데스크톱만)
 function HeroVisual() {
+  const { src, alt } = PHOTOS.heroSmash
   return (
-    <Box aria-hidden sx={{ position: 'relative', height: 300, display: { xs: 'none', md: 'block' } }}>
-      <Paper sx={{ position: 'absolute', top: 10, right: 40, width: 280, p: 2.5, borderRadius: '18px', boxShadow: 4, transform: 'rotate(3deg)' }}>
+    <Box sx={{ position: 'relative', height: { xs: 240, sm: 320, md: 440 } }}>
+      <Box
+        component="img"
+        src={src}
+        alt={alt}
+        sx={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '60% 40%', borderRadius: { xs: '18px', md: '28px' }, boxShadow: 3, display: 'block' }}
+      />
+      <Box aria-hidden sx={{ display: { xs: 'none', md: 'block' } }}>
+        <HeroCards />
+      </Box>
+    </Box>
+  )
+}
+
+function HeroCards() {
+  return (
+    <>
+      <Paper sx={{ position: 'absolute', top: -18, right: 16, width: 260, p: 2.5, borderRadius: '18px', boxShadow: 4, transform: 'rotate(3deg)' }}>
         <StatusBadge status="open" />
         <Typography variant="subtitle1" sx={{ mt: 1 }}>
           토요일 오전 송파 복식 게스트 2명
@@ -53,7 +71,7 @@ function HeroVisual() {
           12/12(토) 10:00 · C~D조
         </Typography>
       </Paper>
-      <Paper sx={{ position: 'absolute', top: 140, right: 140, width: 260, p: 2.5, borderRadius: '18px', boxShadow: 3, transform: 'rotate(-4deg)', bgcolor: 'navy', color: '#FFFFFF' }}>
+      <Paper sx={{ position: 'absolute', bottom: -22, left: -24, width: 240, p: 2.5, borderRadius: '18px', boxShadow: 4, transform: 'rotate(-3deg)', bgcolor: 'navy', color: '#FFFFFF' }}>
         <Typography variant="overline" sx={{ color: 'lime.main' }}>
           TOURNAMENT
         </Typography>
@@ -62,10 +80,7 @@ function HeroVisual() {
           12.20 ~ 12.21 · 대전
         </Typography>
       </Paper>
-      <Box sx={{ position: 'absolute', top: 40, right: 330, width: 72, height: 72, borderRadius: '50%', bgcolor: 'lime.main', display: 'grid', placeItems: 'center', fontSize: 34 }}>
-        🏸
-      </Box>
-    </Box>
+    </>
   )
 }
 

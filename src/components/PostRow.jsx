@@ -35,6 +35,7 @@ export default function PostRow({ post, showBookmark = true }) {
   const { liked, count } = usePostLike(post.id)
   const iconSx = { fontSize: 16 }
   const schedule = post.recruit?.date ?? post.event?.start
+  const thumb = post.images?.[0]
 
   return (
     <Box
@@ -49,6 +50,8 @@ export default function PostRow({ post, showBookmark = true }) {
         '&:not(:last-of-type)': { borderBottom: 1, borderColor: 'divider' },
       })}
     >
+      <Box sx={{ display: 'flex', gap: 2 }}>
+      <Box sx={{ flex: 1, minWidth: 0 }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexWrap: 'wrap', mb: 1 }}>
         <CategoryBadge category={post.category} />
         {post.recruit && <StatusBadge status={post.recruit.status} />}
@@ -80,6 +83,23 @@ export default function PostRow({ post, showBookmark = true }) {
       <Typography variant="body2" color="text.secondary" noWrap sx={{ mt: 0.5 }}>
         {post.content.replace(/\n+/g, ' ')}
       </Typography>
+      </Box>
+      {/* 첨부 사진이 있으면 오른쪽에 썸네일, 여러 장이면 장수 표시 */}
+      {thumb && (
+        <Box sx={{ position: 'relative', flexShrink: 0, width: { xs: 72, sm: 96 }, height: { xs: 72, sm: 96 }, borderRadius: '12px', overflow: 'hidden', bgcolor: 'grey.100' }}>
+          <Box component="img" src={thumb.src} alt={thumb.alt} loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          {post.images.length > 1 && (
+            <Box
+              component="span"
+              aria-label={`사진 ${post.images.length}장`}
+              sx={{ position: 'absolute', right: 6, bottom: 6, px: 0.75, borderRadius: '6px', bgcolor: 'rgba(7,30,61,0.75)', color: '#FFFFFF', fontSize: '0.6875rem', fontWeight: 700 }}
+            >
+              +{post.images.length - 1}
+            </Box>
+          )}
+        </Box>
+      )}
+      </Box>
 
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, mt: 1.5, flexWrap: 'wrap' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0, color: 'text.secondary' }}>

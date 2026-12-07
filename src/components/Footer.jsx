@@ -2,6 +2,10 @@ import Box from '@mui/material/Box'
 import Link from '@mui/material/Link'
 import Typography from '@mui/material/Typography'
 import Logo from './Logo.jsx'
+import { PHOTO_LIST } from '../data/photos.js'
+
+// 작가별로 한 번씩만 표기
+const authors = PHOTO_LIST.filter((p, i, list) => list.findIndex((q) => q.author === p.author) === i)
 
 export default function Footer() {
   return (
@@ -23,6 +27,24 @@ export default function Footer() {
             </Link>
           ))}
         </Box>
+      </Box>
+      {/* 사진 출처: Unsplash 작가 목록 */}
+      <Box sx={(theme) => ({ maxWidth: theme.layout.maxWidth, mx: 'auto', px: 3, pb: 4 })}>
+        <Typography variant="caption" component="p" sx={{ borderTop: '1px solid rgba(255,255,255,0.12)', pt: 2, opacity: 0.6 }}>
+          Photos from{' '}
+          <Link href="https://unsplash.com/?utm_source=shuttletalk&utm_medium=referral" target="_blank" rel="noopener noreferrer" color="inherit">
+            Unsplash
+          </Link>{' '}
+          by{' '}
+          {authors.map((a, i) => (
+            <span key={a.author}>
+              {i > 0 && ', '}
+              <Link href={a.authorUrl} target="_blank" rel="noopener noreferrer" color="inherit">
+                {a.author}
+              </Link>
+            </span>
+          ))}
+        </Typography>
       </Box>
     </Box>
   )

@@ -1,3 +1,6 @@
+import { PHOTOS } from './photos.js'
+import { COMMENTS, countComments } from './comments.js'
+
 // 목업 게시글 (DB 대신 사용)
 // recruit: 클럽·게스트 모집 글의 추가 필드 / event: 대회·일정 / review: 장비 리뷰
 export const POSTS = [
@@ -12,7 +15,6 @@ export const POSTS = [
     createdAt: '2026-12-07T08:12:00+09:00',
     views: 214,
     likes: 12,
-    commentCount: 4,
     recruit: { date: '2026-12-12T10:00:00+09:00', place: '송파 올림픽 체육관 B코트', level: 'C~D조', people: 2, status: 'open' },
   },
   {
@@ -26,7 +28,6 @@ export const POSTS = [
     createdAt: '2026-12-06T21:40:00+09:00',
     views: 1830,
     likes: 96,
-    commentCount: 4,
   },
   {
     id: 'p3',
@@ -39,7 +40,6 @@ export const POSTS = [
     createdAt: '2026-12-05T10:00:00+09:00',
     views: 920,
     likes: 41,
-    commentCount: 6,
     event: { start: '2026-12-20T09:00:00+09:00', end: '2026-12-21T18:00:00+09:00', status: 'open' },
   },
   {
@@ -53,7 +53,6 @@ export const POSTS = [
     createdAt: '2026-12-04T19:20:00+09:00',
     views: 1204,
     likes: 58,
-    commentCount: 11,
     review: { product: '헤드헤비 4U 라켓 3종 비교', rating: 4 },
   },
   {
@@ -67,7 +66,6 @@ export const POSTS = [
     createdAt: '2026-12-03T12:00:00+09:00',
     views: 640,
     likes: 23,
-    commentCount: 8,
     recruit: { date: '2026-12-10T19:00:00+09:00', place: '수원 영통 체육관', level: '초심~B조', people: 6, status: 'open' },
   },
   {
@@ -80,7 +78,6 @@ export const POSTS = [
     createdAt: '2026-12-07T07:30:00+09:00',
     views: 302,
     likes: 34,
-    commentCount: 9,
   },
   {
     id: 'p7',
@@ -92,7 +89,6 @@ export const POSTS = [
     createdAt: '2026-12-06T14:05:00+09:00',
     views: 188,
     likes: 7,
-    commentCount: 3,
     recruit: { date: '2027-01-17T09:00:00+09:00', place: '송파구민체육센터', level: 'D조', people: 1, status: 'open' },
   },
   {
@@ -105,7 +101,6 @@ export const POSTS = [
     createdAt: '2026-12-05T18:00:00+09:00',
     views: 156,
     likes: 4,
-    commentCount: 2,
     recruit: { date: '2026-12-07T18:00:00+09:00', place: '송도 국제도시 체육관', level: '전체', people: 4, status: 'closed' },
   },
   {
@@ -118,7 +113,6 @@ export const POSTS = [
     createdAt: '2026-12-02T20:00:00+09:00',
     views: 2410,
     likes: 133,
-    commentCount: 17,
   },
   {
     id: 'p10',
@@ -130,7 +124,6 @@ export const POSTS = [
     createdAt: '2026-12-01T09:00:00+09:00',
     views: 712,
     likes: 29,
-    commentCount: 4,
     event: { start: '2027-01-09T09:00:00+09:00', end: '2027-01-10T18:00:00+09:00', status: 'upcoming' },
   },
   {
@@ -143,7 +136,6 @@ export const POSTS = [
     createdAt: '2026-11-29T09:00:00+09:00',
     views: 388,
     likes: 15,
-    commentCount: 1,
     event: { start: '2026-12-27T09:00:00+09:00', end: '2026-12-27T18:00:00+09:00', status: 'open' },
   },
   {
@@ -156,7 +148,6 @@ export const POSTS = [
     createdAt: '2026-11-30T22:10:00+09:00',
     views: 980,
     likes: 47,
-    commentCount: 6,
     review: { product: 'BG80 스트링 텐션 비교', rating: 5 },
   },
   {
@@ -169,7 +160,6 @@ export const POSTS = [
     createdAt: '2026-11-28T11:00:00+09:00',
     views: 540,
     likes: 19,
-    commentCount: 2,
     review: { product: '입문용 배드민턴화', rating: 3 },
   },
   {
@@ -182,7 +172,6 @@ export const POSTS = [
     createdAt: '2026-11-27T09:30:00+09:00',
     views: 410,
     likes: 13,
-    commentCount: 5,
     recruit: { date: '2026-12-13T08:00:00+09:00', place: '송도 국제도시 체육관', level: '초심~C조', people: 10, status: 'open' },
   },
   {
@@ -195,7 +184,6 @@ export const POSTS = [
     createdAt: '2026-11-26T20:20:00+09:00',
     views: 690,
     likes: 22,
-    commentCount: 14,
   },
   {
     id: 'p16',
@@ -207,7 +195,6 @@ export const POSTS = [
     createdAt: '2026-11-22T10:00:00+09:00',
     views: 870,
     likes: 38,
-    commentCount: 6,
   },
   {
     id: 'p17',
@@ -219,7 +206,6 @@ export const POSTS = [
     createdAt: '2026-12-06T09:00:00+09:00',
     views: 233,
     likes: 9,
-    commentCount: 4,
     recruit: { date: '2026-12-08T19:00:00+09:00', place: '수원 영통 체육관', level: 'B~C조', people: 3, status: 'open' },
   },
   {
@@ -232,7 +218,6 @@ export const POSTS = [
     createdAt: '2026-11-25T23:00:00+09:00',
     views: 1120,
     likes: 51,
-    commentCount: 21,
   },
   {
     id: 'p19',
@@ -244,7 +229,6 @@ export const POSTS = [
     createdAt: '2026-11-20T18:00:00+09:00',
     views: 201,
     likes: 6,
-    commentCount: 3,
     recruit: { date: '2026-11-21T19:30:00+09:00', place: '잠실 학생체육관', level: 'C~D조', people: 4, status: 'closed' },
   },
   {
@@ -257,7 +241,6 @@ export const POSTS = [
     createdAt: '2026-11-24T13:00:00+09:00',
     views: 455,
     likes: 11,
-    commentCount: 12,
   },
   {
     id: 'p21',
@@ -269,7 +252,6 @@ export const POSTS = [
     createdAt: '2026-11-19T09:00:00+09:00',
     views: 1501,
     likes: 72,
-    commentCount: 9,
   },
   {
     id: 'p22',
@@ -281,10 +263,30 @@ export const POSTS = [
     createdAt: '2026-11-18T09:00:00+09:00',
     views: 377,
     likes: 18,
-    commentCount: 2,
     recruit: { date: '2026-12-09T19:30:00+09:00', place: '분당 탄천 체육관', level: '초심~D조', people: 8, status: 'closed' },
   },
 ]
+
+// 댓글 수는 댓글 목업에서 센다 (목록과 상세 화면 숫자를 맞추기 위해)
+// 글에 첨부된 사진 (Unsplash). 없으면 빈 배열
+const POST_IMAGES = {
+  p1: ['doublesBlueCourt'],
+  p2: ['smashPortrait'],
+  p3: ['shuttleOnNet'],
+  p4: ['racketOrange', 'racketsOnCourt'],
+  p5: ['courtBlueWall', 'courtsEmpty'],
+  p10: ['shuttleOnLine'],
+  p11: ['racketsOnCourt'],
+  p12: ['racketStrings'],
+  p14: ['courtsEmpty'],
+  p15: ['shuttleCloseup'],
+  p17: ['shuttleCloseup'],
+}
+
+POSTS.forEach((post) => {
+  post.images = (POST_IMAGES[post.id] ?? []).map((key) => PHOTOS[key])
+  post.commentCount = countComments(post.id)
+})
 
 export const getPost = (id) => POSTS.find((p) => p.id === id)
 
@@ -293,12 +295,12 @@ export const PAGE_SIZE = 20
 // 인기 점수: 좋아요가 우선, 댓글과 조회수는 보조 (기획서 3.5)
 export const popularity = (p) => p.likes * 10 + p.commentCount * 3 + p.views * 0.1
 
-// 활동 수치: 글 수와 받은 좋아요는 목업 글에서 계산, 댓글 수는 목업 값
+// 활동 수치: 모두 목업 글·댓글에서 계산 (마이페이지 탭 숫자와 맞춘다)
 export const getUserStats = (user) => {
   const posts = POSTS.filter((p) => p.authorId === user.id)
   return {
     posts: posts.length,
-    comments: user.comments,
+    comments: COMMENTS.filter((c) => c.authorId === user.id && !c.deleted).length,
     likesReceived: posts.reduce((sum, p) => sum + p.likes, 0),
   }
 }

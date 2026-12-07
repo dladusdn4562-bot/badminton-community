@@ -20,6 +20,7 @@ import StatusBadge from '../components/StatusBadge.jsx'
 import LikeButton from '../components/LikeButton.jsx'
 import BookmarkButton from '../components/BookmarkButton.jsx'
 import CommentList from '../components/CommentList.jsx'
+import PostGallery from '../components/PostGallery.jsx'
 import ReportDialog from '../components/ReportDialog.jsx'
 import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import NotFoundPage from './NotFoundPage.jsx'
@@ -193,6 +194,8 @@ function PostDetail({ post }) {
         <Typography variant="body1" sx={{ mt: 3, whiteSpace: 'pre-wrap', fontSize: '1rem', lineHeight: 1.8 }}>
           {post.content}
         </Typography>
+
+        <PostGallery images={post.images} />
 
         {/* 액션 바: 본문 아래, 모바일에서는 하단 고정 */}
         <Box
